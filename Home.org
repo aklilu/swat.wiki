@@ -38,6 +38,25 @@ make -j 4
 make package
 #+END_SRC
 
+*linux*
+
+The following is for MS Windows. Instructions for Ubuntu GNU/Linux are
+similar just skip generator part (~-G "MSYS Makefiles~").
+
+#+BEGIN_SRC sh :eval no
+git clone https://github.com/mlt/swat.git
+cd swat
+mkdir -p build/Debug build/Release
+cd build/Debug
+cmake -DCMAKE_Fortran_FLAGS=-O3 -DCMAKE_BUILD_TYPE=Debug ../..
+make -j 4
+cd ../Release
+cmake "-DCMAKE_Fortran_FLAGS_RELEASE=-march=native -O3" -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXE_LINKER_FLAGS=-s ../..
+make -j 4
+make package
+#+END_SRC
+
+
 *Hint:* You may want to [[http://support.microsoft.com/kb/282301][enable /Quick Edit/]] for the ease of
 copy-pasting in a command window if on Windows. [[http://stackoverflow.com/questions/131955/keyboard-shortcut-to-paste-clipboard-content-into-command-prompt-window-win-xp][Also this link]]
 
